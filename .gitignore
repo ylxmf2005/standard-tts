@@ -31,6 +31,11 @@ ENV/
 node_modules/
 package-lock.json
 
+# VitePress
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/data/adapters.json
+
 # IDE
 .idea/
 .vscode/
