@@ -1,0 +1,343 @@
+{
+  "adapters": {
+    "openai": {
+      "name": "openai",
+      "module": "standard_tts.adapters.openai",
+      "class": "OpenAIAdapter",
+      "dependency": "openai",
+      "capabilities": {
+        "type": "cloud",
+        "streaming": true,
+        "voice_cloning": false,
+        "ssml_support": false,
+        "speed_control": true,
+        "speed_range": [
+          0.25,
+          4.0
+        ],
+        "pitch_support": false,
+        "output_formats": [
+          "mp3",
+          "opus",
+          "aac",
+          "flac",
+          "wav",
+          "pcm"
+        ],
+        "sample_rates": [
+          24000
+        ],
+        "max_text_length": 4096
+      },
+      "voices": [
+        {
+          "id": "alloy",
+          "name": "Alloy",
+          "language": "en",
+          "gender": "neutral"
+        },
+        {
+          "id": "ash",
+          "name": "Ash",
+          "language": "en",
+          "gender": "neutral"
+        },
+        {
+          "id": "ballad",
+          "name": "Ballad",
+          "language": "en",
+          "gender": "neutral"
+        },
+        {
+          "id": "coral",
+          "name": "Coral",
+          "language": "en",
+          "gender": "female"
+        },
+        {
+          "id": "echo",
+          "name": "Echo",
+          "language": "en",
+          "gender": "male"
+        },
+        {
+          "id": "fable",
+          "name": "Fable",
+          "language": "en",
+          "gender": "neutral"
+        },
+        {
+          "id": "onyx",
+          "name": "Onyx",
+          "language": "en",
+          "gender": "male"
+        },
+        {
+          "id": "nova",
+          "name": "Nova",
+          "language": "en",
+          "gender": "female"
+        },
+        {
+          "id": "sage",
+          "name": "Sage",
+          "language": "en",
+          "gender": "neutral"
+        },
+        {
+          "id": "shimmer",
+          "name": "Shimmer",
+          "language": "en",
+          "gender": "female"
+        },
+        {
+          "id": "verse",
+          "name": "Verse",
+          "language": "en",
+          "gender": "neutral"
+        }
+      ]
+    },
+    "azure": {
+      "name": "azure",
+      "module": "standard_tts.adapters.azure",
+      "class": "AzureAdapter",
+      "dependency": "azure-cognitiveservices-speech",
+      "capabilities": {
+        "type": "cloud",
+        "streaming": true,
+        "voice_cloning": false,
+        "ssml_support": true,
+        "speed_control": true,
+        "speed_range": [
+          0.25,
+          4.0
+        ],
+        "pitch_support": true,
+        "output_formats": [
+          "mp3",
+          "wav",
+          "ogg",
+          "opus",
+          "pcm"
+        ],
+        "sample_rates": [
+          8000,
+          16000,
+          24000,
+          48000
+        ],
+        "max_text_length": 10000
+      },
+      "voices": null
+    },
+    "google": {
+      "name": "google",
+      "module": "standard_tts.adapters.google",
+      "class": "GoogleCloudTTSAdapter",
+      "dependency": "google-cloud-texttospeech",
+      "capabilities": {
+        "type": "cloud",
+        "streaming": true,
+        "voice_cloning": false,
+        "ssml_support": true,
+        "speed_control": true,
+        "speed_range": [
+          0.25,
+          4.0
+        ],
+        "pitch_support": true,
+        "output_formats": [
+          "mp3",
+          "wav",
+          "ogg"
+        ],
+        "sample_rates": [
+          8000,
+          16000,
+          22050,
+          24000,
+          32000,
+          44100,
+          48000
+        ],
+        "max_text_length": 5000
+      },
+      "voices": null
+    },
+    "elevenlabs": {
+      "name": "elevenlabs",
+      "module": "standard_tts.adapters.elevenlabs",
+      "class": "ElevenLabsAdapter",
+      "dependency": "elevenlabs",
+      "capabilities": {
+        "type": "cloud",
+        "streaming": true,
+        "voice_cloning": true,
+        "ssml_support": false,
+        "speed_control": true,
+        "speed_range": [
+          0.25,
+          4.0
+        ],
+        "pitch_support": false,
+        "output_formats": [
+          "mp3",
+          "pcm",
+          "ogg"
+        ],
+        "sample_rates": [
+          22050,
+          24000,
+          44100
+        ],
+        "max_text_length": 5000
+      },
+      "voices": null
+    },
+    "polly": {
+      "name": "polly",
+      "module": "standard_tts.adapters.polly",
+      "class": "PollyAdapter",
+      "dependency": "boto3",
+      "capabilities": {
+        "type": "cloud",
+        "streaming": true,
+        "voice_cloning": false,
+        "ssml_support": true,
+        "speed_control": true,
+        "speed_range": [
+          0.25,
+          4.0
+        ],
+        "pitch_support": true,
+        "output_formats": [
+          "mp3",
+          "ogg",
+          "pcm"
+        ],
+        "sample_rates": [
+          8000,
+          16000,
+          22050,
+          24000
+        ],
+        "max_text_length": 3000
+      },
+      "voices": null
+    },
+    "edge": {
+      "name": "edge",
+      "module": "standard_tts.adapters.edge",
+      "class": "EdgeTTSAdapter",
+      "dependency": "edge-tts",
+      "capabilities": {
+        "type": "free",
+        "streaming": true,
+        "voice_cloning": false,
+        "ssml_support": false,
+        "speed_control": true,
+        "speed_range": [
+          0.5,
+          2.0
+        ],
+        "pitch_support": true,
+        "output_formats": [
+          "mp3"
+        ],
+        "sample_rates": [
+          24000
+        ],
+        "max_text_length": null
+      },
+      "voices": null
+    },
+    "coqui": {
+      "name": "coqui",
+      "module": "standard_tts.adapters.coqui",
+      "class": "CoquiAdapter",
+      "dependency": "TTS",
+      "capabilities": {
+        "type": "local",
+        "streaming": true,
+        "voice_cloning": true,
+        "ssml_support": false,
+        "speed_control": true,
+        "speed_range": [
+          0.5,
+          2.0
+        ],
+        "pitch_support": false,
+        "output_formats": [
+          "wav"
+        ],
+        "sample_rates": [
+          24000
+        ],
+        "max_text_length": 10000
+      },
+      "voices": null
+    },
+    "fish": {
+      "name": "fish",
+      "module": "standard_tts.adapters.fish",
+      "class": "FishAudioAdapter",
+      "dependency": "fish-audio-sdk",
+      "capabilities": {
+        "type": "cloud",
+        "streaming": true,
+        "voice_cloning": true,
+        "ssml_support": false,
+        "speed_control": true,
+        "speed_range": [
+          0.5,
+          2.0
+        ],
+        "pitch_support": false,
+        "output_formats": [
+          "mp3",
+          "wav",
+          "pcm",
+          "opus"
+        ],
+        "sample_rates": [
+          44100
+        ],
+        "max_text_length": 10000
+      },
+      "voices": null
+    },
+    "sherpa-onnx": {
+      "name": "sherpa-onnx",
+      "module": "standard_tts.adapters.sherpa_onnx",
+      "class": "SherpaOnnxAdapter",
+      "dependency": "sherpa-onnx",
+      "capabilities": {
+        "type": "local",
+        "streaming": false,
+        "voice_cloning": false,
+        "ssml_support": false,
+        "speed_control": true,
+        "speed_range": [
+          0.25,
+          4.0
+        ],
+        "pitch_support": false,
+        "output_formats": [
+          "wav",
+          "pcm"
+        ],
+        "sample_rates": [
+          16000,
+          22050,
+          24000,
+          44100,
+          48000
+        ],
+        "max_text_length": 10000
+      },
+      "voices": null
+    }
+  },
+  "generated": true
+}

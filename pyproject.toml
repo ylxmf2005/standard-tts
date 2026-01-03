@@ -1,0 +1,116 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "standard-tts"
+version = "0.1.0"
+description = "Unified Python TTS library supporting multiple cloud and local engines"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "Standard-TTS Contributors" }
+]
+keywords = [
+    "tts",
+    "text-to-speech",
+    "speech-synthesis",
+    "openai",
+    "azure",
+    "google",
+    "elevenlabs",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# TTS Engine Adapters
+openai = ["openai>=1.0"]
+azure = ["azure-cognitiveservices-speech>=1.25"]
+google = ["google-cloud-texttospeech>=2.14"]
+elevenlabs = ["elevenlabs>=1.0"]
+polly = ["boto3>=1.26"]
+edge = ["edge-tts>=6.1"]
+coqui = ["TTS>=0.17"]
+fish = ["fish-audio-sdk>=0.1"]
+sherpa-onnx = ["sherpa-onnx>=1.9"]
+
+# Utility extras
+numpy = ["numpy>=1.20"]
+pydub = ["pydub>=0.25"]
+
+# Bundles
+cloud = [
+    "openai>=1.0",
+    "azure-cognitiveservices-speech>=1.25",
+    "google-cloud-texttospeech>=2.14",
+    "elevenlabs>=1.0",
+    "boto3>=1.26",
+]
+local = [
+    "TTS>=0.17",
+    "sherpa-onnx>=1.9",
+]
+all = [
+    "openai>=1.0",
+    "azure-cognitiveservices-speech>=1.25",
+    "google-cloud-texttospeech>=2.14",
+    "elevenlabs>=1.0",
+    "boto3>=1.26",
+    "edge-tts>=6.1",
+    "TTS>=0.17",
+    "fish-audio-sdk>=0.1",
+    "sherpa-onnx>=1.9",
+]
+
+# Development dependencies
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.0",
+    "mypy>=1.0",
+    "ruff>=0.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/standard-tts/standard-tts"
+Documentation = "https://standard-tts.readthedocs.io"
+Repository = "https://github.com/standard-tts/standard-tts"
+Issues = "https://github.com/standard-tts/standard-tts/issues"
+
+[project.scripts]
+standard-tts = "standard_tts.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/standard_tts"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

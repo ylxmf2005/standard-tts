@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "docs:data": "python scripts/export_adapters.py",
+    "docs:dev": "npm run docs:data && vitepress dev docs",
+    "docs:build": "npm run docs:data && vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
